@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APZX GEN | Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css?v=7">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Terminal Effects -->
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <!-- Initial Loading Fade -->
+    <div id="loading-overlay">
+        <div class="loader-content">
+            <div class="loader-avatar-wrap" style="width: 100px; height: 100px; margin: 0 auto 2rem; position: relative;">
+                <img id="loader-bot-avatar" src="" alt="" style="width: 100%; height: 100%; border-radius: 12px; opacity: 0; transform: scale(0.8); transition: all 0.8s ease;">
+            </div>
+            <h1 class="glitch" data-text="APZX">APZX</h1>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar"></div>
+            </div>
+            <div class="loader-status">INITIALIZING SYSTEM...</div>
+        </div>
+    </div>
+
+    <!-- Main App Wrap -->
+    <div id="app" class="hidden">
+
+        <!-- Mobile Header (Visible <768px) -->
+        <div class="mobile-header">
+            <div class="brand"><img id="bot-avatar-mobile" src="" alt="APZX GEN" style="height: 32px; width: 32px; border-radius: 50%; opacity: 0; transition: opacity 0.5s;"></div>
+            <button id="mobile-menu-btn" class="hamburger" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile sidebar backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileMenu()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="main-sidebar">
+            <div class="brand-wrap" style="padding: 2rem 0; text-align: center;">
+                <img id="bot-avatar-sidebar" src="" alt="APZX GEN" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--border); box-shadow: var(--glow-primary); opacity: 0; transition: opacity 0.5s;">
+            </div>
+
+            <nav class="nav-group">
+                <button class="nav-item active" onclick="showPage('home')">
+                    <i data-lucide="terminal"></i> Dashboard
+                </button>
+                <button class="nav-item" onclick="showPage('inventory')">
+                    <i data-lucide="cpu"></i> Inventory
+                </button>
+                <button class="nav-item" onclick="showPage('users')">
+                    <i data-lucide="shield"></i> Manage Users
+                </button>
+                <button class="nav-item" onclick="showPage('settings')">
+                    <i data-lucide="command"></i> System Settings
+                </button>
+            </nav>
+
+            <button class="nav-item logout" onclick="logout()">
+                <i data-lucide="power"></i> Logout
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header -->
+            <header>
+                <div class="page-title">
+                    <h2 id="current-page-title" class="glitch">Dashboard Overview</h2>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar"></div>
+                    <div class="user-details" style="text-align: left;">
+                        <span id="user-name" class="glitch">ADMIN</span>
+                        <div style="font-size: 0.55rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px;">APZX GEN BOT</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Home -->
+            <div id="home-page" class="page-view">
+                <div class="card-grid">
+                    <div class="metric-card">
+                        <span class="label">FREE CORE STOCK</span>
+                        <div class="metric-content">
+                            <h3 id="stat-free-services">0</h3>
+                            <i data-lucide="box"></i>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">PREMIUM CORE STOCK</span>
+                        <div class="metric-content">
+                            <h3 id="stat-premium-services">0</h3>
+                            <i data-lucide="layers"></i>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">BOOSTER CORE STOCK</span>
+                        <div class="metric-content">
+                            <h3 id="stat-booster-services">0</h3>
+                            <i data-lucide="activity"></i>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">AUTH</span>
+                        <div class="metric-content">
+                            <h3 id="stat-total-users">0</h3>
+                            <i data-lucide="rss"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3 class="glitch">Active Inventory</h3>
+                        <button class="btn btn-secondary" onclick="fetchStats()">REFRESH INVENTORY</button>
+                    </div>
+                    <div id="stock-summary-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Page -->
+            <div id="inventory-page" class="page-view hidden">
+                <div class="form-grid">
+                    <div class="panel-card">
+                        <h3 class="glitch">Initialize Service</h3>
+                        <form id="create-service-form">
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">IDENTIFIER</label>
+                                <input type="text" id="new-service-name" placeholder="Netflix, Disney, etc.">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">SUBSCRIPTION
+                                    TIER</label>
+                                <select id="new-service-tier">
+                                    <option value="free">FREE</option>
+                                    <option value="premium">PREMIUM</option>
+                                    <option value="booster">BOOSTER</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">DATA
+                                    FORMAT</label>
+                                <select id="new-service-type">
+                                    <option value="account">ACCOUNT (EMAIL|PASS)</option>
+                                    <option value="vcc">VCC (CARD|MM|YY|CVV)</option>
+                                    <option value="code">REDEEM CODE</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary full" onclick="createService()">CREATE
+                                SERVICE</button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3 class="glitch">Add Stock</h3>
+                        <form id="add-stock-form">
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">SELECT
+                                    SERVICE</label>
+                                <select id="stock-service-select">
+                                    <option value="">LOADING RECORDS...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">RAW
+                                    DATA INPUT</label>
+                                <textarea id="stock-items" placeholder="email|pass..."></textarea>
+                            </div>
+                            <button type="button" class="btn btn-secondary full" id="add-stock-btn" onclick="addStock()">ADD
+                                ACCOUNTS</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Users Page -->
+            <div id="users-page" class="page-view hidden">
+                <div class="panel-header" style="margin-bottom: 2rem;">
+                    <div>
+                        <h2 class="glitch" style="font-family: var(--font-brand); font-size: 1.8rem; margin-bottom: 0.5rem;">FREE GEN USERS</h2>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); max-width: 600px;">Authorized accounts currently assigned the Free Gen protocol role.</p>
+                    </div>
+                    <div class="verified-badge-pill">
+                        <i data-lucide="user-check"></i>
+                        <span id="verified-count-badge">0 VERIFIED</span>
+                    </div>
+                </div>
+
+                <div class="user-grid" id="free-users-list">
+                    <!-- High-end subscriber cards will be injected here -->
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="pagination-footer" style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin-top: 2rem; padding: 1rem; border-top: 1px solid var(--border);">
+                    <span id="page-info" style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-brand);">PAGE 1 OF 1</span>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem; min-height: unset; height: 36px;" onclick="changeUserPage(-1)">PREV</button>
+                        <button class="btn btn-secondary" style="padding: 0.5rem 1rem; min-height: unset; height: 36px;" onclick="changeUserPage(1)">NEXT</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page-view hidden">
+                <div class="form-grid">
+                    <!-- Bot Identity -->
+                    <div class="panel-card">
+                        <h3 class="glitch">Bot Status</h3>
+                        <form id="bot-settings-form">
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">ONLINE
+                                    STATUS</label>
+                                <select id="bot-status">
+                                    <option value="online">ONLINE</option>
+                                    <option value="idle">IDLE</option>
+                                    <option value="dnd">DND</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">ACTIVITY
+                                    TYPE</label>
+                                <select id="bot-activity-type">
+                                    <option value="playing">PLAYING</option>
+                                    <option value="listening">LISTENING</option>
+                                    <option value="competing">COMPETING</option>
+                                    <option value="watching">WATCHING</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label
+                                    style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">ACTIVITY
+                                    TEXT</label>
+                                <input type="text" id="bot-activity-text" placeholder="APZX | Generators">
+                            </div>
+                            <button type="button" class="btn btn-primary full" onclick="saveSettings()">SAVE
+                                STATUS</button>
+                        </form>
+                    </div>
+
+                    <!-- Feature Toggles -->
+                    <div class="panel-card">
+                        <h3 class="glitch">Feature Settings</h3>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label
+                                style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">PREMIUM
+                                GEN ACCESS</label>
+                            <select id="setting-premium-enabled">
+                                <option value="1">ENABLED</option>
+                                <option value="0">DISABLED (BLACKOUT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label
+                                style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">INVITE
+                                SYSTEM</label>
+                            <select id="setting-invite-system-enabled">
+                                <option value="1">ENABLED</option>
+                                <option value="0">DISABLED</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">RESTOCK PINGS</label>
+                            <select id="setting-restock-ping-enabled">
+                                <option value="1">ENABLED</option>
+                                <option value="0">DISABLED</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="btn btn-secondary full" onclick="saveFeatures()">SAVE FEATURES</button>
+                        </div>
+                    </div>
+
+                    <!-- Security Requirements -->
+                    <div class="panel-card">
+                        <h3 class="glitch">Security Requirements</h3>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label
+                                style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">REQUIRED
+                                STATUS TEXT</label>
+                            <input type="text" id="setting-status-req" placeholder="APZX GEN">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label
+                                style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 1rem;">REQUIRED
+                                INVITES</label>
+                            <input type="number" id="setting-invite-req" placeholder="2">
+                        </div>
+                        <button type="button" class="btn btn-secondary full" onclick="saveRequirements()">SAVE
+                            REQUIREMENTS</button>
+                    </div>
+
+                    <!-- Generator Performance -->
+                    <div class="panel-card">
+                        <h3 class="glitch">Generator Performance</h3>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 0.8rem;">FREE COOLDOWN (MINUTES)</label>
+                            <input type="number" id="setting-fgen-cooldown" placeholder="60">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 0.8rem;">PREMIUM COOLDOWN (MINUTES)</label>
+                            <input type="number" id="setting-pgen-cooldown" placeholder="30">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.6rem; color: var(--text-muted); margin-bottom: 0.8rem;">BOOSTER COOLDOWN (MINUTES)</label>
+                            <input type="number" id="setting-bgen-cooldown" placeholder="30">
+                        </div>
+                        <button type="button" class="btn btn-secondary full" onclick="saveCooldowns()">SAVE COOLDOWNS</button>
+                    </div>
+
+                    <!-- Channel & Role Handshakes -->
+                    <div class="panel-card">
+                        <h3 class="glitch">Channel & Role Setup</h3>
+                        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">FREE
+                                    CHANNEL</label>
+                                <select id="setting-fgen-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">FREE
+                                    ROLE</label>
+                                <select id="setting-fgen-role"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">PREM
+                                    CHANNEL</label>
+                                <select id="setting-pgen-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">PREM
+                                    ROLE</label>
+                                <select id="setting-pgen-role"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">BOOST
+                                    CHANNEL</label>
+                                <select id="setting-bgen-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">BOOST
+                                    ROLE</label>
+                                <select id="setting-bgen-role"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">VOUCH
+                                    CHANNEL</label>
+                                <select id="setting-vouch-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">LOGS
+                                    CHANNEL</label>
+                                <select id="setting-logs-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">RESTOCK
+                                    CHANNEL</label>
+                                <select id="setting-restock-channel"></select>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">RESTOCK
+                                    ROLE</label>
+                                <select id="setting-restock-role"></select>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary full" style="margin-top: 3rem;" onclick="saveMapping()">COMMIT MAPPING</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setup Wizard (Overlay) -->
+            <div id="setup-wizard" class="overlay hidden">
+                <div class="wizard-card">
+                    <h2 class="glitch">Initial System Link</h2>
+                    <p
+                        style="font-size: 0.6rem; color: var(--text-muted); margin-bottom: 3rem; text-transform: uppercase; letter-spacing: 2px;">
+                        Establishing baseline secure communication parameters.</p>
+
+                    <nav class="wizard-nav">
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">FREE
+                                CHANNEL</label>
+                            <select id="setup-fgen-channel"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">FREE
+                                ROLE</label>
+                            <select id="setup-fgen-role"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">PREMIUM
+                                CHANNEL</label>
+                            <select id="setup-pgen-channel"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">PREMIUM
+                                ROLE</label>
+                            <select id="setup-pgen-role"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">BOOSTER
+                                CHANNEL</label>
+                            <select id="setup-bgen-channel"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">BOOSTER
+                                ROLE</label>
+                            <select id="setup-bgen-role"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">VOUCH
+                                LINK</label>
+                            <select id="setup-vouch-channel"></select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="display: block; font-size: 0.5rem; color: var(--text-muted); margin-bottom: 0.8rem;">LOGS
+                                LINK</label>
+                            <select id="setup-logs-channel"></select>
+                        </div>
+                    </nav>
+
+                    <button class="btn btn-primary full" onclick="submitSetup()">FINALIZE HANDSHAKE</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Stock View Modal (Overlay) -->
+    <div id="stock-view-modal" class="overlay hidden" style="z-index: 999;">
+        <div class="wizard-card" style="max-width: 600px; width: 100%;">
+            <h2 class="glitch" id="stock-view-title">Raw Stock View</h2>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 2rem;">Audit raw injected credentials below. READ-ONLY mode active.</p>
+            <div style="background: var(--bg-surface); border: 1px solid var(--border); padding: 1rem; max-height: 300px; overflow-y: auto; text-align: left; font-family: monospace; font-size: 0.8rem; margin-bottom: 2rem; white-space: pre-wrap; word-break: break-all;" id="stock-view-content">
+                Loading...
+            </div>
+
+            <input type="hidden" id="stock-view-tier" value="">
+            <input type="hidden" id="stock-view-service" value="">
+
+            <button type="button" class="btn btn-secondary full" onclick="closeStockView()">CLOSE AUDIT</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=5"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

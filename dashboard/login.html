@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTH | APZX GEN Terminal</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: var(--bg-base);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 212, 255, 0.05);
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scanlineMove 3s infinite linear;
+        }
+
+        @keyframes scanlineMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(5000%); }
+        }
+
+        .lock-icon {
+            width: 90px; height: 90px;
+            margin: 0 auto 1.5rem;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            filter: drop-shadow(var(--glow-primary));
+            display: block;
+        }
+
+        .auth-card h1 {
+            font-family: var(--font-brand);
+            font-size: 1.8rem;
+            letter-spacing: 0.6rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .auth-card .subtitle {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.4rem;
+            text-transform: uppercase;
+            margin-bottom: 3.5rem;
+            font-weight: 700;
+        }
+
+        .btn-discord {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(88, 101, 242, 0.1);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            border-radius: 12px;
+            color: #fff;
+            font-family: var(--font-brand);
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-discord:hover {
+            background: #5865F2;
+            border-color: #5865F2;
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .security-notice {
+            margin-top: 3rem;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .security-notice span {
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        .corner-accent {
+            position: absolute;
+            width: 20px; height: 20px;
+            border: 1px solid var(--primary);
+            opacity: 0.3;
+        }
+        .top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="corner-accent top-left"></div>
+            <div class="corner-accent top-right"></div>
+            <div class="corner-accent bottom-left"></div>
+            <div class="corner-accent bottom-right"></div>
+
+            <img id="bot-avatar-login" src="" alt="" class="lock-icon" style="opacity: 0; transition: opacity 0.5s;">
+
+            <h1 class="glitch">APZX GEN</h1>
+            <div class="subtitle">Secure Terminal — Dev: 4iuc</div>
+
+            <a href="/api/auth/login" class="btn-discord">
+                <i data-lucide="log-in"></i>
+                LOGIN
+            </a>
+
+            <div class="security-notice">
+                <span>[SECURE]</span> AUTHORIZED PERSONNEL ONLY &mdash; APZX CORE
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Fetch and display bot avatar
+        fetch('/api/public/bot-info')
+            .then(res => res.json())
+            .then(data => {
+                const img = document.getElementById('bot-avatar-login');
+                if (img && data.avatar) {
+                    img.src = data.avatar;
+                    img.style.opacity = '1';
+                }
+            })
+            .catch(err => console.error("Failed to load bot info", err));
+    </script>
+</body>
+</html>
