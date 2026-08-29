@@ -239,7 +239,7 @@ class GeneralCommands(commands.Cog):
         if not rows:
             container.add_item(ui.TextDisplay("**No generation data yet.** Be the first!"))
         else:
-            medals = {1: Emoji.gold, 2: "<:silver:1493631809756594177>", 3: "<:bronze:1493631809756594177>"}
+            medals = {1: Emoji.gold, 2: Emoji.crown, 3: Emoji.shield}
             lines = []
             for rank, (user_id, total) in enumerate(rows, 1):
                 member = ctx.guild.get_member(int(user_id)) if ctx.guild else None

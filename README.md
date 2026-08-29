@@ -1,336 +1,423 @@
-# APZX GEN Bot
-
 <div align="center">
 
-![GitHub](https://img.shields.io/github/license/apzxcore/apzx-gen-bot?style=for-the-badge)
-![GitHub repo size](https://img.shields.io/github/repo-size/apzxcore/apzx-gen-bot?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge)
-![discord.py](https://img.shields.io/badge/discord.py-2.4%2B-7289DA?style=for-the-badge)
+<img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/apzx_icon.webp" width="120" alt="APZX Logo" style="border-radius:16px">
 
-**Premium Discord Generator Bot — Developed by 4iuc**
+# **APZX GEN Bot**
 
-[GitHub](https://github.com/apzxcore) · [Features](#features) · [Installation](#installation) · [Emoji Setup](#emoji-setup) · [Dashboard](#dashboard)
+### **Premium Discord Generator System**
+
+> *Built for performance. Designed for power. Crafted by **4iuc**.*
+
+---
+
+<img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/discord.py-2.4%2B-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="discord.py">
+<img src="https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+
+**[⚡ GitHub Repo](https://github.com/APZXCORE/apzx-gen-bot)** · **[📖 Features](#features)** · **[🚀 Quick Start](#installation)** · **[💻 Commands](#commands)** · **[🎨 Emoji Setup](#emoji-setup)**
 
 </div>
 
 ---
 
-## Overview
+## ⚡ Overview
 
-APZX GEN Bot is a high-performance Discord generator bot with a sleek web dashboard, advanced stock management, automated vouching, and requirement-based role assignment. Built for production use with a modern, dark-themed UI.
+<div align="center">
 
-## Features
+> A next-generation Discord generator bot featuring multi-tier generation,
+> automated vouching, requirement-based access control, and a stunning
+> real-time web dashboard — all powered by **discord.py** and **FastAPI**.
 
-| Feature | Description |
-|---|---|
-| **Multi-Tier Generation** | Free, Premium, and Booster tiers with separate cooldowns |
-| **Service Management** | Create, delete, and add stock via Discord commands or web dashboard |
-| **Automated Vouching** | Auto-bans users who fail to vouch within 5 minutes |
-| **Requirement System** | Status text + invite count verification for free gen access |
-| **Booster Detection** | Auto-assigns Booster Gen role on server boost |
-| **Web Dashboard** | Full-featured admin panel with OAuth2 login, stock management, user management, and settings |
-| **Logging System** | Professional in-channel logs for generations, stock updates, and role changes |
-| **RESTOCK Pings** | Notify roles when new stock arrives |
-| **Cooldown System** | Configurable per-tier generation cooldowns |
-| **Ban Management** | Permanent and temporary bans with automatic expiration |
-| **Vouch Tracking** | /vouch command to check your vouch status and remaining time |
-| **Uptime Monitor** | /uptime command to see how long the bot has been running |
+</div>
 
-## Installation
+```
+  ╔══════════════════════════════════════════════════════════╗
+  ║                                                          ║
+  ║    ╔═╗┌─┐┬ ┬┬  ┬ ┬  ┌─┐┌─┐┬ ┬  ┌┬┐┬ ┬┌─┐┬─┐ ┬         ║
+  ║    ║  ├─┤└┬┘│  └┬┘  ├┤ │ ││ │   │ ├─┤├┤ ├┬┘┬┬       ║
+  ║    └─┘┴ ┴ ┴ ┴─┘ ┴   └─┘└─┘└─┘   ┴ ┴ ┴└─┘┴└─┴┴─┘       ║
+  ║                                                          ║
+  ║            ────  GEN BOT SYSTEM  ────                    ║
+  ║                                                          ║
+  ║      Multi-Tier  │  Auto-Vouch  │  Real-Time Panel       ║
+  ║      Generation  │  Enforcement │  & Advanced Logging    ║
+  ║                                                          ║
+  ╚══════════════════════════════════════════════════════════╝
+```
+
+---
+
+## ✨ Features
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/diamond.webp" width="36" height="36" alt="diamond">
+      <br><b>Multi-Tier Generation</b>
+      <br><sub>Free · Premium · Booster</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/0a_Sparkles3.webp" width="36" height="36" alt="sparkle">
+      <br><b>Automated Vouching</b>
+      <br><sub>Auto-ban on failure</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/stats.webp" width="36" height="36" alt="stats">
+      <br><b>Web Dashboard</b>
+      <br><sub>Real-time & OAuth2</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/shieldc.webp" width="36" height="36" alt="shield">
+      <br><b>Req. Based Access</b>
+      <br><sub>Status + Invite checks</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/booster.webp" width="36" height="36" alt="booster">
+      <br><b>Booster Detection</b>
+      <br><sub>Auto role assignment</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/stock.webp" width="36" height="36" alt="stock">
+      <br><b>Stock Management</b>
+      <br><sub>Upload · Add · Restock</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/crown.webp" width="36" height="36" alt="crown">
+      <br><b>Professional Logging</b>
+      <br><sub>Generation · Stock · Roles</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/settings.webp" width="36" height="36" alt="gear">
+      <br><b>Cooldown System</b>
+      <br><sub>Per-tier configurable</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/lock.webp" width="36" height="36" alt="lock">
+      <br><b>Ban Management</b>
+      <br><sub>Perm · Temp · Auto-expire</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/gold.webp" width="36" height="36" alt="gold">
+      <br><b>Vouch Tracking</b>
+      <br><sub>Live status & timer</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/Online.webp" width="36" height="36" alt="online">
+      <br><b>Uptime Monitor</b>
+      <br><sub>Real-time stats</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/refresh.webp" width="36" height="36" alt="refresh">
+      <br><b>Rate Limiting</b>
+      <br><sub>Anti-spam protection</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Installation
 
 ### Prerequisites
 
 - **Python 3.10+**
-- A Discord Bot with the following intents enabled:
-  - `Members`
-  - `Message Content`
-  - `Server Members`
-  - `Presence`
+- **Discord Bot Token** with intents: `Members`, `Message Content`, `Server Members`, `Presence`
 
-### Step 1: Clone the Repository
+### Quick Setup
 
 ```bash
-git clone https://github.com/apzxcore/apzx-gen-bot.git
+# 1. Clone the repo
+git clone https://github.com/APZXCORE/apzx-gen-bot.git
 cd apzx-gen-bot
-```
 
-### Step 2: Install Dependencies
-
-```bash
+# 2. Install dependencies
 pip install -r requirements.txt
-```
 
-### Step 3: Configure Environment
+# 3. Configure
+# Edit .env and config.py (see Configuration below)
 
-Edit `.env`:
-
-```
-DISCORD_TOKEN=  # Your Bot Token Here
-HOST_NAME=      # Optional: Custom host name shown in /stats
-```
-
-### Step 4: Configure config.py
-
-Edit [config.py](config.py) with your server details:
-
-```python
-PREFIX = "-"                            # Bot command prefix
-GUILD_ID = 123456789012345678           # Your Discord server ID
-OWNER_IDS = [123456789012345678]        # Your Discord user ID
-RESTOCK_ROLE_ID = 123456789012345678    # Role to ping on restock (optional)
-
-# Dashboard OAuth2 (required for web panel)
-DISCORD_CLIENT_ID = ""                  # Bot client ID
-DISCORD_CLIENT_SECRET = ""              # Bot client secret
-DASHBOARD_URL = "http://localhost:8080" # Dashboard URL
-DASHBOARD_PORT = 8080                   # Dashboard port
-
-# JWT Secret (generate a random one)
-JWT_SECRET = "your_random_secret_here"
-
-# Vouch System
-VOUCH_BAN_DURATION = 172800             # 2 days in seconds
-VOUCH_CHANNEL_ID = 123456789012345678   # Channel for vouch commands
-```
-
-### Step 5: Run the Bot
-
-```bash
+# 4. Run
 python main.py
 ```
 
 ---
 
-## Emoji Setup
+## ⚙️ Configuration
 
-### Current Emoji Configuration
+### `.env`
 
-The bot uses custom animated/static emojis for its UI. These are defined in [utils/emojis.py](utils/emojis.py).
+```env
+DISCORD_TOKEN=your_bot_token_here
+HOST_NAME=APZX Node
+```
 
-### How to Get Emoji IDs
+### `config.py`
 
-1. Enable **Developer Mode**: Discord Settings → Advanced → Developer Mode
-2. Right-click any emoji in Discord → **Copy ID**
-3. Paste the ID into [utils/emojis.py](utils/emojis.py)
+```python
+PREFIX = "-"
+GUILD_ID = 000000000000000000        # Your server ID
+OWNER_IDS = [000000000000000000]     # Your user ID
+RESTOCK_ROLE_ID = 000000000000000000 # Optional ping role
+
+# Dashboard
+DISCORD_CLIENT_ID = ""
+DISCORD_CLIENT_SECRET = ""
+DASHBOARD_URL = "http://localhost:8080"
+DASHBOARD_PORT = 8080
+JWT_SECRET = "your_random_secret"
+
+# Vouch
+VOUCH_BAN_DURATION = 172800   # 2 days
+VOUCH_CHANNEL_ID = 000000000000000000
+```
+
+### Discord Bot Intents
+
+Make sure these are enabled in [Discord Developer Portal](https://discord.com/developers/applications):
+
+| Intent | Required |
+|---|---|
+| `Members` | ✅ |
+| `Message Content` | ✅ |
+| `Server Members` | ✅ |
+| `Presence` | ✅ |
+
+---
+
+## 🎨 Emoji Setup
+
+All emojis are defined in [utils/emojis.py](utils/emojis.py). The source `.webp` files live in the `emojis/` folder.
 
 ### How to Update Emojis
 
-Edit [utils/emojis.py](utils/emojis.py) and replace the placeholder IDs:
+1. **Enable Developer Mode** → Discord Settings → Advanced → Developer Mode
+2. **Right-click** any emoji → **Copy ID**
+3. **Edit** [utils/emojis.py](utils/emojis.py):
 
 ```python
-class emoji:
-    success  = "<a:your_tickbox:123456789012345678>"   # Animated tick
-    error    = "<:your_cross:123456789012345678>"       # Static cross
-    warning  = "<:your_warning:123456789012345678>"     # Warning icon
-    info     = "<:your_info:123456789012345678>"        # Info icon
-    loading  = "<a:your_loading:123456789012345678>"   # Animated spinner
+# Before (placeholder)
+success = "<a:tickbox_blue:1493631514603159712>"
 
-    back     = "<:your_back:123456789012345678>"
-    next     = "<:your_next:123456789012345678>"
-    plus     = "<:your_plus:123456789012345678>"
-    trash    = "<:your_trash:123456789012345678>"
-    gear     = "<a:your_settings:123456789012345678>"
-
-    shield   = "<:your_shield:123456789012345678>"
-    crown    = "<:your_crown:123456789012345678>"
-    lock     = "<:your_lock:123456789012345678>"
-    stats    = "<a:your_stats:123456789012345678>"
-    refresh  = "<:your_refresh:123456789012345678>"
-
-    free     = "<a:your_disk:123456789012345678>"
-    booster  = "<:your_booster:123456789012345678>"
-    premium  = "<a:your_diamond:123456789012345678>"
-    gold     = "<a:your_gold:123456789012345678>"
-    stock    = "<:your_stock:123456789012345678>"
-
-    sparkle  = "<a:your_sparkles:123456789012345678>"
-    dot      = "<a:your_dot:123456789012345678>"
-    arrow    = "<:your_controller:123456789012345678>"
-    link     = "<:your_links:123456789012345678>"
-    online   = "<a:your_online:123456789012345678>"
-    offline  = "<a:your_offline:123456789012345678>"
-
-    apzx_icon  = "<a:apzx_icon:YOUR_APZX_ICON_EMOJI_ID>"  # APZX branding
-    blue_crown = "<a:bluecrown:YOUR_BLUECROWN_EMOJI_ID>"
+# After (your custom emoji)
+success = "<a:your_tickbox:YOUR_NEW_ID_HERE>"
 ```
 
-### Emoji Format Reference
+### Emoji Reference
 
-| Format | Type | Example |
+| Key | File | Use |
 |---|---|---|
-| `<:name:id>` | Static emoji | `<:myemoji:123456789>` |
-| `<a:name:id>` | Animated emoji | `<a:myanim:123456789>` |
+| `success` | [tickbox_blue.webp](emojis/tickbox_blue.webp) | Confirmed actions |
+| `error` | [blue_cross.webp](emojis/blue_cross.webp) | Errors & denials |
+| `warning` | [warning.webp](emojis/warning.webp) | Warnings |
+| `info` | [info.webp](emojis/info.webp) | Informational |
+| `loading` | [loading.webp](emojis/loading.webp) | Processing states |
+| `crown` | [crown.webp](emojis/crown.webp) | Developer credits |
+| `sparkle` | [0a_Sparkles3.webp](emojis/0a_Sparkles3.webp) | Highlights |
+| `stats` | [stats.webp](emojis/stats.webp) | Statistics |
+| `stock` | [stock.webp](emojis/stock.webp) | Inventory |
+| `shield` | [shieldc.webp](emojis/shieldc.webp) | Security |
+| `lock` | [lock.webp](emojis/lock.webp) | Bans |
+| `refresh` | [refresh.webp](emojis/refresh.webp) | Refresh |
+| `gear` | [settings.webp](emojis/settings.webp) | Settings |
+| `online` | [Online.webp](emojis/Online.webp) | Status |
+| `offline` | [offline.webp](emojis/offline.webp) | Status |
+| `free` | [disk.webp](emojis/disk.webp) | Free tier |
+| `premium` | [diamond.webp](emojis/diamond.webp) | Premium tier |
+| `booster` | [booster.webp](emojis/booster.webp) | Booster tier |
+| `gold` | [gold.webp](emojis/gold.webp) | Top rank |
+| `apzx_icon` | [apzx_icon.webp](emojis/apzx_icon.webp) | **Main Logo** |
+| `blue_crown` | [bluecrown.webp](emojis/bluecrown.webp) | Owner |
 
-### Emoji Quick Reference
+### Emoji Format
 
-| Emoji Key | Usage | Visual |
-|---|---|---|
-| `success` | Confirmed actions | ✅ Green check |
-| `error` | Errors & denials | ❌ Red cross |
-| `warning` | Warnings | ⚠️ Yellow warning |
-| `info` | Informational | ℹ️ Blue info |
-| `loading` | Processing states | 🔄 Animated spinner |
-| `crown` | Developer credits | 👑 Gold crown |
-| `sparkle` | Highlights & headers | ✨ Animated sparkles |
-| `stats` | Statistics & diagnostics | 📊 Animated chart |
-| `stock` | Inventory management | 📦 Stock box |
-| `shield` | Security & protection | 🛡️ Shield |
-| `lock` | Bans & access denied | 🔒 Lock |
-| `refresh` | Refresh actions | 🔄 Refresh icon |
-| `gear` | Settings & config | ⚙️ Settings gear |
-| `online` / `offline` | Status indicators | 🟢 / 🔴 |
-| `free` / `premium` / `booster` | Tier indicators | 💾 / 💎 / 🚀 |
-| `apzx_icon` | APZX branding | 🔵 APZX logo |
+```
+Static:   <:name:ID>
+Animated: <a:name:ID>
+```
 
 ---
 
-## Dashboard
-
-### Setting Up the Dashboard
-
-1. **Enable OAuth2 in Discord Developer Portal:**
-   - Go to [Discord Developer Portal](https://discord.com/developers/applications)
-   - Select your application → OAuth2
-   - Add redirect URL: `http://localhost:8080/api/auth/callback`
-   - Copy **Client ID** and **Client Secret** to [config.py](config.py)
-
-2. **Start the Bot** — The dashboard starts automatically on the configured port
-
-3. **Access the Dashboard:**
-   - Open `http://localhost:8080` in your browser
-   - Click **Login** and authenticate with Discord
-   - Only `OWNER_IDS` can access the panel
-
-### Dashboard Features
-
-- **Dashboard Overview** — Live stock counts, user statistics
-- **Inventory Management** — Create services, add stock, view raw credentials
-- **User Management** — View and paginate Free Gen users
-- **System Settings** — Configure bot status, activity, requirements, cooldowns, channel/role mappings
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-APZX-GEN-Bot/
+apzx-gen-bot/
 ├── main.py                    # Bot entry point
 ├── config.py                  # Configuration
 ├── .env                       # Environment variables
-├── requirements.txt           # Python dependencies
+├── requirements.txt           # Dependencies
+│
 ├── database/
-│   └── db.py                  # SQLite database layer
+│   └── db.py                  # SQLite layer (async)
+│
 ├── utils/
-│   ├── emojis.py              # Custom emoji definitions
-│   ├── logger.py              # Event logging system
+│   ├── emojis.py              # Emoji definitions
+│   ├── logger.py              # Event logging
 │   └── ui.py                  # Discord UI components
+│
 ├── cogs/
 │   ├── commands/
-│   │   ├── general.py         # /ping, /stock, /stats, /uptime, /vouch, /cstatus
-│   │   ├── generate.py        # /fgen, /pgen, /bgen
-│   │   ├── create.py          # /createfgen/pgen/bgen
-│   │   ├── delete.py          # /deletefgen/pgen/bgen
-│   │   ├── admin_util.py      # /uploadstock, /addstock, /restock, /setcooldown
-│   │   ├── mod.py             # /ban, /tempban, /unban
+│   │   ├── general.py         # /ping /stock /stats /uptime /vouch /history /topgen
+│   │   ├── generate.py        # /fgen /pgen /bgen
+│   │   ├── create.py          # /createfgen /createpgen /createbgen
+│   │   ├── delete.py          # /deletefgen /deletepgen /deletebgen
+│   │   ├── admin_util.py      # /uploadstock /addstock /restock /setcooldown /resetcooldown /genlogs /backup
+│   │   ├── mod.py             # /ban /tempban /unban
 │   │   └── help.py            # /help
 │   └── events/
-│       ├── on_message.py      # Vouch system, mention responses
-│       ├── requirements.py    # Status/invite requirement checks
-│       └── on_member_update.py # Booster role assignment
+│       ├── on_message.py      # Vouch checker + mention handler
+│       ├── requirements.py    # Status/invite monitor
+│       └── on_member_update.py# Booster role auto-assign
+│
 ├── api/
-│   └── dashboard_server.py    # FastAPI web dashboard
+│   └── dashboard_server.py    # FastAPI web panel
+│
 ├── dashboard/
-│   ├── index.html             # Main dashboard UI
-│   ├── login.html             # OAuth login page
-│   ├── app.js                 # Dashboard JavaScript
-│   └── style.css              # Dashboard styling
-└── emojis/                    # Local emoji image assets
+│   ├── index.html             # Main dashboard
+│   ├── login.html             # OAuth login
+│   ├── app.js                 # Frontend logic
+│   └── style.css              # Styling
+│
+└── emojis/                    # 27 source .webp files
+    ├── apzx_icon.webp         # 🏆 Main logo
+    ├── tickbox_blue.webp
+    ├── blue_cross.webp
+    ├── warning.webp
+    ├── info.webp
+    ├── loading.webp
+    ├── crown.webp
+    ├── stats.webp
+    ├── stock.webp
+    ├── shieldc.webp
+    ├── lock.webp
+    ├── refresh.webp
+    ├── settings.webp
+    ├── Online.webp
+    ├── offline.webp
+    ├── disk.webp
+    ├── diamond.webp
+    ├── booster.webp
+    ├── gold.webp
+    ├── 0a_Sparkles3.webp
+    ├── bluedot.webp
+    ├── Controller.webp
+    ├── links.webp
+    ├── backward.webp
+    ├── forward.webp
+    ├── plus.webp
+    ├── trash.webp
+    └── bluecrown.webp
 ```
 
 ---
 
-## Commands
+## 💻 Commands
 
 ### User Commands
 
 | Command | Description |
 |---|---|
-| `/fgen <service>` | Generate from Free tier |
-| `/bgen <service>` | Generate from Booster tier |
-| `/pgen <service>` | Generate from Premium tier |
-| `/stock` | View live stock inventory |
-| `/stats` | View system statistics |
-| `/ping` | Check bot latency |
-| `/uptime` | Check bot uptime |
-| `/vouch` | Check your vouch status & remaining time |
-| `/cstatus` | Toggle Free Gen monitor (status/invite check) |
-| `/help` | View command guide |
+| `/fgen <service>` | Generate from Free stock |
+| `/bgen <service>` | Generate from Booster stock |
+| `/pgen <service>` | Generate from Premium stock |
+| `/stock` | View live inventory |
+| `/stats` | System diagnostics |
+| `/ping` | Check latency |
+| `/uptime` | Bot uptime & status |
+| `/vouch` | Check vouch status & timer |
+| `/history` | Your generation history |
+| `/topgen` | Top generators leaderboard |
+| `/cstatus` | Toggle requirement monitoring |
+| `/help` | Command guide |
 
-### Admin Commands (Requires Administrator)
+### Admin Commands
 
 | Command | Description |
 |---|---|
-| `/createfgen <name> <type>` | Create a Free tier service |
-| `/createpgen <name> <type>` | Create a Premium tier service |
-| `/createbgen <name> <type>` | Create a Booster tier service |
-| `/deletefgen` | Delete a Free tier service |
-| `/deletepgen` | Delete a Premium tier service |
-| `/deletebgen` | Delete a Booster tier service |
-| `/uploadstock <tier> <service> <file>` | Bulk upload accounts from .txt file |
-| `/addstock <tier> <service> <items>` | Add stock directly via inline text |
-| `/restock <tier> <service>` | Announce restock with role ping |
-| `/setcooldown <tier> <seconds>` | Set generation cooldown |
-| `/ban <user> <reason>` | Permanently ban a user |
-| `/tempban <user> <seconds> <reason>` | Temporarily ban a user |
-| `/unban <user>` | Unban a user (Owner only) |
+| `/createfgen <name> <type>` | Create Free tier service |
+| `/createpgen <name> <type>` | Create Premium tier service |
+| `/createbgen <name> <type>` | Create Booster tier service |
+| `/deletefgen` | Delete Free tier service |
+| `/deletepgen` | Delete Premium tier service |
+| `/deletebgen` | Delete Booster tier service |
+| `/uploadstock <tier> <service> <file>` | Bulk upload from .txt |
+| `/addstock <tier> <service> <items>` | Add stock inline |
+| `/restock <tier> <service>` | Announce with role ping |
+| `/setcooldown <tier> <seconds>` | Set tier cooldown |
+| `/resetcooldown <user> [tier]` | Reset user cooldown |
+| `/genlogs [limit]` | View generation logs |
+| `/backup` | Backup the database |
+| `/ban <user> <reason>` | Permanent ban |
+| `/tempban <user> <seconds> <reason>` | Temporary ban |
+| `/unban <user>` | Unban user (Owner) |
 
 ---
 
-## Configuration Reference
+## 🖥️ Dashboard
 
-### Discord Server Setup
+Access the web panel at `http://localhost:8080` (or your configured port).
 
-After launching the bot for the first time, configure channels and roles through the **Web Dashboard** or set them via the database:
+**Features:**
+- 📊 Live stock counts & system stats
+- 📦 Inventory management (create / add stock)
+- 👥 User management & pagination
+- ⚙️ Full settings editor (channels, roles, cooldowns, requirements)
+- 🔐 OAuth2 login — owner-only access
 
-| Setting Key | Description |
+**Setup OAuth2:**
+1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
+2. OAuth2 → Add Redirect: `http://localhost:8080/api/auth/callback`
+3. Copy **Client ID** & **Client Secret** to `config.py`
+
+---
+
+## 🔧 Server Setup
+
+After launch, configure these via the **dashboard** or direct database edit:
+
+| Setting Key | Purpose |
 |---|---|
-| `fgen_channel_id` | Channel for `/fgen` commands |
-| `fgen_role_id` | Role for Free Gen access |
-| `pgen_channel_id` | Channel for `/pgen` commands |
-| `pgen_role_id` | Role for Premium Gen access |
-| `bgen_channel_id` | Channel for `/bgen` commands |
-| `bgen_role_id` | Role for Booster Gen access |
-| `vouch_channel_id` | Channel for vouch commands |
-| `logs_channel_id` | Channel for bot logs |
-| `restock_channel_id` | Channel for restock announcements |
+| `fgen_channel_id` | Channel for `/fgen` |
+| `fgen_role_id` | Role granting Free Gen access |
+| `pgen_channel_id` | Channel for `/pgen` |
+| `pgen_role_id` | Role granting Premium Gen access |
+| `bgen_channel_id` | Channel for `/bgen` |
+| `bgen_role_id` | Role granting Booster Gen access |
+| `vouch_channel_id` | Vouch verification channel |
+| `logs_channel_id` | Bot log channel |
+| `restock_channel_id` | Restock announcement channel |
 | `restock_role_id` | Role to ping on restock |
-
-### Tier Cooldowns (in minutes)
-
-| Tier | Default Cooldown |
-|---|---|
-| Free | 60 minutes |
-| Premium | 30 minutes |
-| Booster | 30 minutes |
-
-### Bot Activity Settings
-
-| Setting Key | Values |
-|---|---|
-| `bot_status` | `online`, `idle`, `dnd` |
-| `bot_activity_type` | `watching`, `playing`, `listening`, `competing` |
-| `bot_activity_text` | Any text string |
+| `status_req` | Status text required for free gen |
+| `invite_req` | Minimum invites needed |
 
 ---
 
-## License
+## 📊 Tier Cooldowns
 
-This project is developed by **4iuc** and hosted at [github.com/apzxcore](https://github.com/apzxcore).
+| Tier | Default | Configurable |
+|---|---|---|
+| Free | 60 min | ✅ `/setcooldown free <seconds>` |
+| Premium | 30 min | ✅ `/setcooldown premium <seconds>` |
+| Booster | 30 min | ✅ `/setcooldown booster <seconds>` |
+
+---
+
+## 📜 License
+
+Developed by **4iuc** — [github.com/apzxcore](https://github.com/apzxcore)
 
 ---
 
 <div align="center">
 
-**APZX GEN Bot** — Developed by **4iuc** · [github.com/apzxcore](https://github.com/apzxcore)
+<img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/apzx_icon.webp" width="40" alt="APZX">
+
+**APZX GEN Bot** · Crafted with 💎 by **4iuc**
+
+[⭐ Star on GitHub](https://github.com/APZXCORE/apzx-gen-bot) · [🍴 Fork](https://github.com/APZXCORE/apzx-gen-bot/fork) · [📖 Readme](README.md)
 
 </div>
