@@ -408,7 +408,7 @@ After launch, configure these via the **dashboard** or direct database edit:
 
 ## 📜 License
 
-Developed by **4iuc** — [github.com/apzxcore](https://github.com/apzxcore)
+Updated by **4iuc** — [github.com/apzxcore](https://github.com/apzxcore)
 
 ---
 
