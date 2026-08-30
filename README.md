@@ -416,7 +416,7 @@ Developed by **4iuc** — [github.com/apzxcore](https://github.com/apzxcore)
 
 <img src="https://raw.githubusercontent.com/APZXCORE/apzx-gen-bot/main/emojis/apzx_icon.webp" width="40" alt="APZX">
 
-**APZX GEN Bot** · Crafted with 💎 by **4iuc**
+**APZX GEN Bot** · Developed by FeroXDevs
 
 [⭐ Star on GitHub](https://github.com/APZXCORE/apzx-gen-bot) · [🍴 Fork](https://github.com/APZXCORE/apzx-gen-bot/fork) · [📖 Readme](README.md)
 
